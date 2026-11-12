@@ -1,0 +1,3 @@
+sudo chown root:wheel /Library/LaunchDaemons/com.apple.container.startup.plist
+sudo chmod 644 /Library/LaunchDaemons/com.apple.container.startup.plist
+sudo launchctl load -w /Library/LaunchDaemons/com.apple.container.startup.plist

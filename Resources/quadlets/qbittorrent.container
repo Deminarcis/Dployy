@@ -1,0 +1,25 @@
+[Unit]
+Decription=Qbittorrent-nox server
+After=podman.socket
+
+[Container]
+ContianerName=Qbittorrent Server
+Image=lscr.io/linuxserver/qbittorrent:latest
+AutoUpdate=registry
+PublishPort=8080:8080/tcp
+PublishPort=6887:6887/tcp
+PublishPort=6887:6887/udp
+UserNS=keep-id
+Volume=%h/srv/qbittorrent/config:/config
+Volume=%h/Downloads:/downloads
+Environment=WEBUI_PORT=8080
+Environment=TORRENTING_PORT=6887
+
+[Service]
+# Inform systemd of additional exit status
+SuccessExitStatus=0 143
+Restart=unless-stopped
+
+[Install]
+# Start by default on boot
+WantedBy=default.target

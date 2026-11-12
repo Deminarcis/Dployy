@@ -1,5 +1,5 @@
 function fedora_wsl {
     wsl --install FedoraLinux-44
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 fedora_wsl

@@ -1,0 +1,77 @@
+#!/bin/bash
+# apple-container-startup.sh
+# Declarative initialization script for Apple Containers with health checks
+
+# 1. Initialize the global Apple Container background system service
+/usr/local/bin/container system start
+
+# 2. Define your application array
+declare -A APP_IMAGES
+declare -A APP_ARGS
+
+# --- App 1 Configuration ---
+APP_IMAGES[ollama-ai]="docker.io/ollama/ollama:latest"
+# Multi-line formatting using standard backslashes (\)
+APP_ARGS[ollama-ai]="\
+-p 11434:11434 \
+-v /Users/shared/wslc-data/ollama:/root/.ollama \
+--health-cmd 'ollama list' \
+--health-interval 5s \
+--health-retries 3"
+
+# --- App 2 Configuration ---
+APP_IMAGES[web-server]="docker.io/library/nginx:latest"
+APP_ARGS[web-server]="\
+-p 8080:80 \
+-v /Users/shared/wslc-data/html:/usr/share/nginx/html"
+
+
+# 3. Main deployment and validation orchestration loop
+for name in "${!APP_IMAGES[@]}"; do
+    echo "========================================="
+    echo "Processing Apple Container service: ${name}"
+
+    # Clean up stale/stopped VM states
+    /usr/local/bin/container stop "${name}" 2>/dev/null
+    /usr/local/bin/container rm "${name}" 2>/dev/null
+
+    # Flatten the multi-line string into a clean execution string
+    CLEAN_ARGS=$(echo "${APP_ARGS[$name]}" | tr '\n' ' ')
+
+    # Spawn the isolated container micro-VM in the background (-d)
+    eval "/usr/local/bin/container run -d --name ${name} ${CLEAN_ARGS} ${APP_IMAGES[$name]}"
+
+    # 4. Synchronous Health/Readiness Polling Loop
+    echo "Waiting for ${name} to report healthy status..."
+    TIMEOUT=60
+    ELAPSED=0
+    SUCCESS=false
+
+    while [ $ELAPSED -lt $TIMEOUT ]; do
+        # Inspect state flags from Apple's runtime API
+        STATUS=$(/usr/local/bin/container list --filter "name=${name}" --format ".Status" 2>/dev/null)
+
+        if [[ "$STATUS" == *"(healthy)"* ]]; then
+            echo "[SUCCESS] ${name} is fully healthy and active!"
+            SUCCESS=true
+            break
+        elif [[ "$STATUS" == *"(unhealthy)"* ]]; then
+            echo "[FAILURE] ${name} reported unhealthy state."
+            break
+        elif [[ "$STATUS" != *"(starting)"* && -n "$STATUS" ]]; then
+            echo "[READY] ${name} is active (No explicit health check declared)."
+            SUCCESS=true
+            break
+        fi
+
+        sleep 2
+        let ELAPSED+=2
+        echo -n "."
+    done
+
+    if [ "$SUCCESS" = false ]; then
+        echo -e "\n[CRITICAL] Startup sequence failed. Printing logs:"
+        /usr/local/bin/container logs "${name}"
+        exit 1
+    fi
+done

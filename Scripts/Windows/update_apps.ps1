@@ -5,6 +5,6 @@ function update_installed {
     Write-Host ""
     Write-Host "[+] Updating installed Winget Apps..."
     winget upgrade --all
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 update_installed

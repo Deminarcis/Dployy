@@ -3,14 +3,14 @@ function xcode_utils {
     xcode-select --install
 }
 
-if (-not (Get-Module -ListAvailable -Name "DynamicMenu")) {
-    if ( ($IsMacOS -eq $true) -or ($IsLinux -eq $true) ) {
-        Import-Module ../../bin/DynamicMenu.psm1
-    }
-    else {
-        import-module ..\..\bin\DynamicMenu.psm1
-    }
-}
+#if (-not (Get-Module -ListAvailable -Name "DynamicMenu")) {
+#    if ( ($IsMacOS -eq $true) -or ($IsLinux -eq $true) ) {
+#        Import-Module ../../bin/DynamicMenu.psm1
+#   }
+#    else {
+#        import-module ..\..\bin\DynamicMenu.psm1
+#    }
+#}
 
 xcode_utils
 
@@ -26,7 +26,7 @@ $Ports.AddOption('Q', 'Quit', 'q')
 $Menu.AddSection($Ports)
 
 While ($True) {
-    Clear-Host
+    if ($FirstRun) { Clear-Host; $FirstRun = $false }
     $Menu.Draw()
     $Selection = $Menu.ReadResponse("Pick an option from the list above or press 'q' to quit", 'Callback')
     If ($Selection -eq 'q') {
@@ -35,6 +35,12 @@ While ($True) {
     Else {
         "Executing Script: $($Selection)"
         #Can even make them a module and have them run the code automatically in import
-        Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+        #Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+        $ScriptPath = "$($Selection)"
+        if (Test-Path $ScriptPath) {
+            & $ScriptPath  # Direct execution — output always visible
+        } else {
+            Write-Warning "No script found for '$($Selection)' at: $ScriptPath"
+        }
     }
 }

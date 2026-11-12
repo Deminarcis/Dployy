@@ -1,0 +1,30 @@
+[Unit]
+Description=Jellyfin Server
+After=podman.socket
+
+[Container]
+ContainerName=Jellyfin
+Image=docker.io/jellyfin/jellyfin:latest
+AutoUpdate=registry
+PublishPort=8096:8096/tcp
+UserNS=keep-id
+AddDevice=/dev/dri:/dev/dri
+Volume=%h/srv/jellyfin/config:/config
+Volume=%h/srv/jellyfin/cache:/cache
+#Your media goes here
+Volume=%h/Videos:/media/Videos
+Volume=%h/Music:/media/Music
+#these are needed if moving from native package to container
+#Volume=/etc/jellyfin:/etc/jellyfin
+#Volume=/var/lib/jellyfin:/var/lib/jellyfin
+#Environment=JELLYFIN_CONFIG_DIR=/etc/jellyfin
+#Environment=JELLYFIN_DATA_DIR=/var/lib/jellyfin
+
+[Service]
+# Inform systemd of additional exit status
+SuccessExitStatus=0 143
+Restart=always
+
+[Install]
+# Start by default on boot
+WantedBy=default.target

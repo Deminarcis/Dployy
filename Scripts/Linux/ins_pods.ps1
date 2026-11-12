@@ -1,12 +1,12 @@
 function ins_pods {
     if (get-command flatpak ) {
-        Write-Output "[+] Flatpak is available, Installing Pods"
-        Write-Output "You need flathub. if this install fails make sure flathub is set up first"
+        Write-Host "[+] Flatpak is available, Installing Pods"
+        Write-Host "You need flathub. if this install fails make sure flathub is set up first"
         flatpak install com.github.marhkb.Pods
-        Write-Output "[+] Done!"
+        Write-Host "[+] Done!"
     }
     else {
-        Write-Output "[!!] Please install flatpak and run this again"
+        Write-Host "[!!] Please install flatpak and run this again"
     }
 }
 ins_pods

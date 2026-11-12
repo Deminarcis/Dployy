@@ -1,5 +1,5 @@
 function suse_leap_wsl {
     wsl --install openSUSE-Leap-15.6
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 suse_leap_wsl

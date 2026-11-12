@@ -1,5 +1,5 @@
 function ubuntu_wsl {
     wsl --install Ubuntu
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 ubuntu_wsl

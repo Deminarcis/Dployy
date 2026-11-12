@@ -1,0 +1,19 @@
+[Unit]
+Description=Podman syncthing.service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Restart=on-failure
+TimeoutStartSec=900
+
+[Container]
+Image=docker.io/syncthing/syncthing:latest
+ContainerName=syncthing
+AutoUpdate=registry
+PublishPort=127.0.0.1:8384:8384
+Volume=%h/.config/syncthing:/var/syncthing/config:Z
+Volume=%h/Sync:/sync:Z
+
+[Install]
+WantedBy=default.target

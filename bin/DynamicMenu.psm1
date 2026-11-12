@@ -100,15 +100,15 @@ Class Menu {
     Hidden [String]$_TopLine = '─'
     Hidden [String]$_SectionLine = '-'
     Hidden [String]$_BottomLine = '─'
-    Hidden [String]$_LeftWall = '|'
-    Hidden [String]$_RightWall = '|'
+    Hidden [String]$_LeftWall = '│'
+    Hidden [String]$_RightWall = '│'
     Hidden [String]$_TopLeftCorner = '╭'
     Hidden [String]$_TopRightCorner = '╮'
     Hidden [String]$_BottomLeftCorner = '╰'
     Hidden [String]$_BottomRightCorner = '╯'
     Hidden [String]$_OptionSeparator = '. '
     Hidden [String]$_InvalidText = "$($PSStyle.Foreground.Red)Invalid selection! $($PSStyle.Reset)"
-    Hidden [Int]$_MaxWidth = 120
+    Hidden [Int]$_MaxWidth = 180
     Hidden [Int]$_TopPadding = 2
     Hidden [Int]$_BottomPadding = 2
     Hidden [System.Collections.Generic.List[MenuSection]]$_Sections

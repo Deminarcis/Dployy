@@ -9,6 +9,6 @@ function install_scoop {
     scoop bucket add nonportable
     scoop bucket add games
     scoop install aria2
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 install_scoop

@@ -1,5 +1,5 @@
 function arch_wsl {
     wsl --install archlinux
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 arch_wsl

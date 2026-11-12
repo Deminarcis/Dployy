@@ -6,11 +6,11 @@ function setup_rhel {
 }
 
 if (get-command podman) {
-    Write-Output " [+] Podman installed, continuing"
+    Write-Host " [+] Podman installed, continuing"
     setup_rhel
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 else {
-    Write-Output "This script deploys podman containers. please install that and try again"
+    Write-Host "This script deploys podman containers. please install that and try again"
     break
 }

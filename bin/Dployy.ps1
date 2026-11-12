@@ -7,6 +7,8 @@ if (-not (Get-Module -ListAvailable -Name "DynamicMenu")) {
     }
 }
 
+$FirstRun = $true
+
 if ($isMacOS -eq $true) {
     #Optional define Menu with a Title
     $Menu = [Menu]::New('WELCOME TO DPLOYY')
@@ -14,7 +16,7 @@ if ($isMacOS -eq $true) {
     #Define a Section
     $Tweaks = [MenuSection]::New(1, 'SYSTEM SETUP AND TWEAKS')
     #Add Options to the Section
-    $Tweaks.AddOption('1', 'Install container', '../Scripts/MacOS/ins_container.ps1')
+    $Tweaks.AddOption('1', 'Install Container', '../Scripts/MacOS/ins_container.ps1')
     $Tweaks.AddOption('2', 'Install Homebrew', '../Scripts/MacOS/ins_brew.ps1')
     $Tweaks.AddOption('3', 'Install MacPorts', '../Scripts/MacOS/ins_macports.ps1')
     $Tweaks.AddOption('4', 'Install Apps (Needs Homebrew)', '../Scripts/MacOS/ins_apps_mac.ps1')
@@ -32,7 +34,7 @@ if ($isMacOS -eq $true) {
     $Menu.AddSection($Containers)
 
     While ($True) {
-        Clear-Host
+        if ($FirstRun) { Clear-Host; $FirstRun = $false }
         $Menu.Draw()
         $Selection = $Menu.ReadResponse("Pick an option from the list above or press 'q' to exit", 'Callback')
         If ($Selection -eq 'q') {
@@ -41,7 +43,13 @@ if ($isMacOS -eq $true) {
         Else {
             "Executing Script: $($Selection)"
             #Can even make them a module and have them run the code automatically in import
-            Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            #Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            $ScriptPath = "$($Selection)"
+            if (Test-Path $ScriptPath) {
+                & $ScriptPath  # Direct execution — output always visible
+            } else {
+                Write-Warning "No script found for '$($Selection)' at: $ScriptPath"
+            }
         }
     }
 }
@@ -70,7 +78,7 @@ elseif ($isLinux -eq $true)
     $Menu.AddSection($Containers)
 
     While ($True) {
-        Clear-Host
+        if ($FirstRun) { Clear-Host; $FirstRun = $false }
         $Menu.Draw()
         $Selection = $Menu.ReadResponse("Pick an option from the list above or press 'q' to quit", 'Callback')
         If ($Selection -eq 'q') {
@@ -79,7 +87,13 @@ elseif ($isLinux -eq $true)
         Else {
             "Executing Script: $($Selection)"
             #Can even make them a module and have them run the code automatically in import
-            Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            #Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            $ScriptPath = "$($Selection)"
+            if (Test-Path $ScriptPath) {
+                & $ScriptPath  # Direct execution — output always visible
+            } else {
+                Write-Warning "No script found for '$($Selection)' at: $ScriptPath"
+            }
         }
     }
 } else
@@ -113,7 +127,7 @@ elseif ($isLinux -eq $true)
     $Menu.AddSection($Debloat)
 
     While ($True) {
-        Clear-Host
+        if ($FirstRun) { Clear-Host; $FirstRun = $false }
         $Menu.Draw()
         $Selection = $Menu.ReadResponse("Pick an option from the list above or press 'q' to quit", 'Callback')
         If ($Selection -eq 'q') {
@@ -122,7 +136,13 @@ elseif ($isLinux -eq $true)
         Else {
             "Executing Script: $($Selection)"
             #Can even make them a module and have them run the code automatically in import
-            Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            #Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
+            $ScriptPath = "$($Selection)"
+            if (Test-Path $ScriptPath) {
+                & $ScriptPath  # Direct execution — output always visible
+            } else {
+                Write-Warning "No script found for '$($Selection)' at: $ScriptPath"
+            }
         }
     }
 }

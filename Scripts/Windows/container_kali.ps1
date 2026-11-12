@@ -1,5 +1,5 @@
 function kali_wsl {
     wsl --install kali-linux
-    Write-Output "[+] Done!"
+    Write-Host "[+] Done!"
 }
 kali_wsl

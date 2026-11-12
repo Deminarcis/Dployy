@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.apple.container.startup</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/usr/local/bin/apple-container-startup.sh</string>
+    </array>
+    <!-- Run immediately when the macOS boot sequence hits the login screen -->
+    <key>RunAtLoad</key>
+    <true/>
+    <!-- Ensure logs map to a visible troubleshooting file -->
+    <key>StandardOutPath</key>
+    <string>/var/log/apple-container-startup.log</string>
+    <key>StandardErrorPath</key>
+    <string>/var/log/apple-container-startup.err</string>
+</dict>
+</plist>

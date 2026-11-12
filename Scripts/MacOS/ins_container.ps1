@@ -1,8 +1,8 @@
 if (get-command brew) {
-    Write-Output " [+] Brew installed, continuing"
+    Write-Host " [+] Brew installed, continuing"
 }
 else {
-    Write-Output "This script relies on brew. please install that and try again"
+    Write-Host "This script relies on brew. please install that and try again"
     break
 }
 
