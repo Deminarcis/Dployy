@@ -1,0 +1,8 @@
+[Container]
+Image=ghcr.io/linuxserver/jellyfin:latest
+Names=jellyfin
+# TODO: Replace with actual ports (e.g., 8096:8096)
+# Port=8096:8096
+# TODO: Replace with actual persistent volume paths for configuration and media
+Volume=%h/srv/jellyfin/config:/config
+Volume=%h/srv/jellyfin/media:/media

@@ -1,0 +1,8 @@
+[Container]
+Image=gitea/gitea:latest
+Names=gitea
+# TODO: Replace with actual ports (e.g., 3000:3000, 22:22)
+# Port=3000:3000
+# Port=22:22
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/gitea:/data

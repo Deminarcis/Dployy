@@ -1,0 +1,7 @@
+[Container]
+Image=linuxserver/prowlarr:latest
+Names=prowlarr
+# TODO: Replace with actual ports (e.g., 9876:9876)
+# Port=9876:9876
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/prowlarr/config:/config

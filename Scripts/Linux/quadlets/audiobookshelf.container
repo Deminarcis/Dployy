@@ -1,0 +1,7 @@
+[Container]
+Image=linuxserver/audiobookshelf:latest
+Names=audiobookshelf
+# TODO: Replace with actual ports (e.g., 8080:8080)
+# Port=8080:8080
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/audiobookshelf/config:/config

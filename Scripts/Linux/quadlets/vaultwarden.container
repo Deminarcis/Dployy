@@ -1,0 +1,7 @@
+[Container]
+Image=vaultwarden/server:latest
+Names=vaultwarden
+# TODO: Replace with actual ports (e.g., 8080:80)
+# Port=8080:80
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/vaultwarden:/data

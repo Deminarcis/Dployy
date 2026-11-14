@@ -1,0 +1,7 @@
+[Container]
+Image=linuxserver/radarr:latest
+Names=radarr
+# TODO: Replace with actual ports (e.g., 7878:7878)
+# Port=7878:7878
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/radarr/config:/config

@@ -1,0 +1,9 @@
+[Container]
+Image=linuxserver/tailscale:latest
+Names=tailscale
+# Tailscale does not typically expose network services via traditional ports for Quadlet,
+# but volumes and specific configurations may be needed.
+# TODO: Review Tailscale documentation for specific setup.
+# Volume=/data/tailscale:/config
+8	# No ports required by default
+9	Volume=%h/srv/tailscale:/config

@@ -1,0 +1,9 @@
+[Container]
+Image=pihole/pihole:latest
+Names=pihole
+# TODO: Replace with actual ports (e.g., 53:53, 80:80, 443:443)
+# Port=53:53
+# Port=80:80
+# Port=443:443
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/pi-hole:/etc/pihole

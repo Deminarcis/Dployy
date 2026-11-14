@@ -1,0 +1,7 @@
+[Container]
+Image=louislam/uptime-kuma:latest
+Names=uptime-kuma
+# TODO: Replace with actual ports (e.g., 3000:3000)
+# Port=3000:3000
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/uptime-kuma:/app/data

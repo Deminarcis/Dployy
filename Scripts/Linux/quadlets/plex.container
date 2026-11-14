@@ -1,0 +1,8 @@
+[Container]
+Image=ghcr.io/linuxserver/plex:latest
+Names=plex
+# TODO: Replace with actual ports (e.g., 32400:32400)
+# Port=32400:32400
+# TODO: Replace with actual persistent volume paths for config and media
+Volume=%h/srv/plex/config:/config
+Volume=%h/srv/plex/media:/data

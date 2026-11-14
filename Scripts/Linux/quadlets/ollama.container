@@ -1,0 +1,7 @@
+[Container]
+Image=ollama/ollama:latest
+Names=ollama
+# TODO: Replace with actual ports (e.g., 11434:11434)
+# Port=11434:11434
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/ollama:/root/.ollama

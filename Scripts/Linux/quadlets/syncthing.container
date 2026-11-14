@@ -1,0 +1,7 @@
+[Container]
+Image=linuxserver/syncthing:latest
+Names=syncthing
+# TODO: Replace with actual ports (e.g., 22000:22000)
+# Port=22000:22000
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/syncthing:/var/lib/syncthing

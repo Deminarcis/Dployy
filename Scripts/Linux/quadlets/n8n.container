@@ -1,0 +1,7 @@
+[Container]
+Image=n8nio/n8n:latest
+Names=n8n
+# TODO: Replace with actual ports (e.g., 5678:5678)
+# Port=5678:5678
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/n8n:/home/node/.n8n

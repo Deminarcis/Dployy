@@ -1,0 +1,7 @@
+[Container]
+Image=paperless-ngx/paperless-ngx:latest
+Names=paperless-ngx
+# TODO: Replace with actual ports (e.g., 8000:8000)
+# Port=8000:8000
+# TODO: Replace with actual persistent volume paths for data
+Volume=%h/srv/paperless:/usr/src/paperless

@@ -1,0 +1,7 @@
+[Container]
+Image=homeassistant/home-assistant:stable
+Names=homeassistant
+# TODO: Replace with actual ports (e.g., 8123:8123)
+# Port=8123:8123
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/homeassistant:/config

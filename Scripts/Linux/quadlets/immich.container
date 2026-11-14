@@ -1,0 +1,7 @@
+[Container]
+Image=immich/immich:latest
+Names=immich
+# TODO: Replace with actual ports (e.g., 2283:2283)
+# Port=2283:2283
+# TODO: Replace with actual persistent volume paths for database, metadata, and uploads
+Volume=%h/srv/immich:/usr/src/app/upload

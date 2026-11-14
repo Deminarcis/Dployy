@@ -1,0 +1,8 @@
+[Container]
+Image=nextcloud:latest
+Names=nextcloud
+# TODO: Replace with actual ports (e.g., 80:80, 443:443)
+# Port=80:80
+# Port=443:443
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/nextcloud:/var/www/html

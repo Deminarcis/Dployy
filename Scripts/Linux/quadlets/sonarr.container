@@ -1,0 +1,7 @@
+[Container]
+Image=linuxserver/sonarr:latest
+Names=sonarr
+# TODO: Replace with actual ports (e.g., 8989:8989)
+# Port=8989:8989
+# TODO: Replace with actual persistent volume paths
+Volume=%h/srv/sonarr/config:/config

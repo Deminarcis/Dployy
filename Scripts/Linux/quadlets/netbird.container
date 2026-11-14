@@ -1,0 +1,8 @@
+[Container]
+Image=netbird/netbird:latest
+Names=netbird
+# Netbird primarily operates as a VPN and may not require standard ports exposed like a web app.
+# However, if you are using it in a specific network configuration, you may need ports.
+# Port=...
+# TODO: Review Netbird documentation for specific ports and required volumes.
+# Volume=%h/srv/netbird:/etc/netbird
