@@ -1,12 +1,3 @@
-#if (-not (Get-Module -ListAvailable -Name "DynamicMenu")) {
-#    if ( ($IsMacOS -eq $true) -or ($IsLinux -eq $true) ) {
-#        Import-Module ../../bin/DynamicMenu.psm1
-#    }
-#    else {
-#        import-module ..\..\bin\DynamicMenu.psm1
-#    }
-#}
-
 $Menu = [Menu]::New('APP INSTALLER')
 
 $Apps = [MenuSection]::New(1, 'AVAILABLE APPLICATIONS')
@@ -47,13 +38,6 @@ While ($True) {
     }
     Else {
         "Executing Script: $($Selection)"
-        #Can even make them a module and have them run the code automatically in import
-        #Remove-Module $Selection -ErrorAction SilentlyContinue; Import-Module ".\$($Selection)"
-        $ScriptPath = "$($Selection)"
-        if (Test-Path $ScriptPath) {
-            & $ScriptPath  # Direct execution — output always visible
-        } else {
-            Write-Warning "No script found for '$($Selection)' at: $ScriptPath"
-        }
+        Invoke-Expression $Selection
     }
 }

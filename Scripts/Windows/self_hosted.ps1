@@ -2,9 +2,9 @@
 #    if ( ($IsMacOS -eq $true) -or ($IsLinux -eq $true) ) {
 #        Import-Module ../../bin/DynamicMenu.psm1
 #    }
-#    else {
+#   else {
 #        import-module ..\..\bin\DynamicMenu.psm1
-#    }
+#   }
 #}
 
 #Optional define Menu with a Title
@@ -13,13 +13,29 @@ $Menu = [Menu]::New('SELF HOSTING')
 #Define a Section
 $Services = [MenuSection]::New(1, 'SERVICES')
 #Add Options to the Section
-$Services.AddOption('1', 'Service 1', 'Script1.ps1')
-$Services.AddOption('2', 'Service 2', 'Script2.ps1')
-$Services.AddOption('3', 'Service 3', 'Script3.ps1')
-$Services.AddOption('4', 'Service 4', 'Script4.ps1')
-$Services.AddOption('5', 'Service 5', 'Script5.ps1')
-$Services.AddOption('6', 'Service 6', 'Script6.ps1')
-$Services.AddOption('7', 'Service 7', 'Script7.ps1')
+$Services.AddOption('S1', 'Nextcloud', 'ins_nextcloud.ps1')
+$Services.AddOption('S2', 'Immich', 'ins_immich.ps1')
+$Services.AddOption('S3', 'Vaultwarden', 'ins_vaultwarden.ps1')
+$Services.AddOption('S4', 'Jellyfin', 'ins_jellyfin.ps1')
+$Services.AddOption('S5', 'Home Assistant', 'ins_home-assistant.ps1')
+$Services.AddOption('S6', 'Uptime Kuma', 'ins_uptime-kuma.ps1')
+$Services.AddOption('S7', 'Paperless-ngx', 'ins_paperless-ngx.ps1')
+$Services.AddOption('S8', 'n8n', 'ins_n8n.ps1')
+$Services.AddOption('S9', 'Pi-hole', 'ins_pi-hole.ps1')
+$Services.AddOption('S10', 'AdGuard Home', 'ins_adguard-home.ps1')
+$Services.AddOption('S11', 'Plex', 'ins_plex.ps1')
+$Services.AddOption('S12', 'Syncthing', 'ins_syncthing.ps1')
+$Services.AddOption('S13', 'Gitea', 'ins_gitea.ps1')
+$Services.AddOption('S14', 'Ollama', 'ins_ollama.ps1')
+$Services.AddOption('S15', 'Nginx Proxy Manager', 'ins_nginx-proxy-manager.ps1')
+$Services.AddOption('S16', 'Tailscale', 'ins_tailscale.ps1')
+$Services.AddOption('S17', 'Sonarr', 'ins_sonarr.ps1')
+$Services.AddOption('S18', 'Radarr', 'ins_radarr.ps1')
+$Services.AddOption('S19', 'Prowlarr', 'ins_prowlarr.ps1')
+$Services.AddOption('S20', 'Audiobookshelf', 'ins_audiobookshelf.ps1')
+$Services.AddOption('S21', 'Netbird', 'ins_netbird.ps1')
+$Services.AddOption('S22', 'Transmission BitTorrent', 'ins_transmission-bittorrent.ps1')
+$Services.AddOption('S23', 'Qbittorrent', 'ins_qbittorrent.ps1')
 #Add the Section to the Menu
 $Menu.AddSection($Services)
 
@@ -30,9 +46,10 @@ $VPNs.AddOption('NB', 'Netbird', 'Netbird.ps1')
 $VPNs.AddOption('TS', 'Tailscale', 'Tailscale.ps1')
 $Menu.AddSection($VPNs)
 
+#Mangement tools
 $Management = [MenuSection]::New(2, 'Management Interfaces')
 $Management.AddOption('C', 'Cockpit', 'Cockpit.ps1')
-$Management.AddOption('B', 'Go Back', '..\bin\Dployy.ps1')
+$Management.AddOption('B', 'Go Back', '../bin/Dployy.ps1')
 $Management.AddOption('Q', 'Quit', 'q')
 $Menu.AddSection($Management)
 

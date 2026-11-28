@@ -2,9 +2,9 @@
 #    if ( ($IsMacOS -eq $true) -or ($IsLinux -eq $true) ) {
 #        Import-Module ../../bin/DynamicMenu.psm1
 #    }
-#    else {
+#   else {
 #        import-module ..\..\bin\DynamicMenu.psm1
-#    }
+#   }
 #}
 
 #Optional define Menu with a Title
@@ -13,13 +13,29 @@ $Menu = [Menu]::New('SELF HOSTING')
 #Define a Section
 $Services = [MenuSection]::New(1, 'SERVICES')
 #Add Options to the Section
-$Services.AddOption('1', 'Service 1', 'Script1.ps1')
-$Services.AddOption('2', 'Service 2', 'Script2.ps1')
-$Services.AddOption('3', 'Service 3', 'Script3.ps1')
-$Services.AddOption('4', 'Service 4', 'Script4.ps1')
-$Services.AddOption('5', 'Service 5', 'Script5.ps1')
-$Services.AddOption('6', 'Service 6', 'Script6.ps1')
-$Services.AddOption('7', 'Service 7', 'Script7.ps1')
+    $Services.AddOption('S1', 'Nextcloud', 'ins_nextcloud.sh')
+$Services.AddOption('S2', 'Immich', 'ins_immich.sh')
+$Services.AddOption('S3', 'Vaultwarden', 'ins_vaultwarden.sh')
+$Services.AddOption('S4', 'Jellyfin', 'ins_jellyfin.sh')
+$Services.AddOption('S5', 'Home Assistant', 'ins_home-assistant.sh')
+$Services.AddOption('S6', 'Uptime Kuma', 'ins_uptime-kuma.sh')
+$Services.AddOption('S7', 'Paperless-ngx', 'ins_paperless-ngx.sh')
+$Services.AddOption('S8', 'n8n', 'ins_n8n.sh')
+$Services.AddOption('S9', 'Pi-hole', 'ins_pi-hole.sh')
+$Services.AddOption('S10', 'AdGuard Home', 'ins_adguard-home.sh')
+$Services.AddOption('S11', 'Plex', 'ins_plex.sh')
+$Services.AddOption('S12', 'Syncthing', 'ins_syncthing.sh')
+$Services.AddOption('S13', 'Gitea', 'ins_gitea.sh')
+$Services.AddOption('S14', 'Ollama', 'ins_ollama.sh')
+$Services.AddOption('S15', 'Nginx Proxy Manager', 'ins_nginx-proxy-manager.sh')
+$Services.AddOption('S16', 'Tailscale', 'ins_tailscale.sh')
+$Services.AddOption('S17', 'Sonarr', 'ins_sonarr.sh')
+$Services.AddOption('S18', 'Radarr', 'ins_radarr.sh')
+$Services.AddOption('S19', 'Prowlarr', 'ins_prowlarr.sh')
+$Services.AddOption('S20', 'Audiobookshelf', 'ins_audiobookshelf.sh')
+$Services.AddOption('S21', 'Netbird', 'ins_netbird.sh')
+$Services.AddOption('S22', 'Transmission BitTorrent', 'ins_transmission-bittorrent.sh')
+$Services.AddOption('S23', 'Qbittorrent', 'ins_qbittorrent.sh')
 #Add the Section to the Menu
 $Menu.AddSection($Services)
 
