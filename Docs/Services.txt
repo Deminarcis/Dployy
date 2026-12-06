@@ -1,0 +1,21 @@
+Self-Hosted Applications
+- Nextcloud
+- Immich
+- Vaultwarden
+- Home Assistant
+- Uptime Kuma
+- Paperless-ngx
+- n8n
+- Pi-hole
+- AdGuard Home
+- Plex
+- Gitea
+- Ollama
+- Nginx Proxy Manager
+- Tailscale
+- Sonarr
+- Radarr
+- Prowlarr
+- Audiobookshelf
+- Transmission Bittorrent
+- Qbittorrent
