@@ -8,17 +8,6 @@ $CacheDir = "$BASEDir\\cache"
 $TaskName = "ContainerService-$ServiceName"
 $ScriptPath = Join-Path $BASEDir "start_container.ps1"
 
-# --- Helper Functions ---
-function Write-Log { 
-    param([string]$Message, [string]$Type = "INFO") 
-    Write-Host "[[$Type]] $Message" -ForegroundColor switch { 
-        "INFO" { Green } 
-        "WARN" { Yellow } 
-        "ERROR" { Red } 
-        default { White } 
-    }
-}
-
 # --- Main Installation Logic ---
 Write-Log "Starting installation for $ServiceName..."
 
@@ -30,12 +19,12 @@ New-Item -ItemType Directory -Force -Path $CacheDir
 
 # 2. Pull container image via wslc
 Write-Log "Pulling container image: $ImageName"
-try { 
-    wslc pull $ImageName 
+try {
+    wslc pull $ImageName
     Write-Log "Image pull successful."
-} catch { 
+} catch {
     Write-Log "Failed to pull image $ImageName. Check your wslc configuration.", "ERROR"
-    exit 1 
+    exit 1
 }
 
 # 3. Define container start script
@@ -46,13 +35,13 @@ $ContainerCmd | Out-File $ScriptPath -Encoding ASCII
 
 # 4. Registering as a Scheduled Task for automatic startup
 Write-Log "Registering service $TaskName with Windows Task Scheduler..."
-try { 
+try {
     $Action = New-ScheduledTaskAction -Execute "PowerShell.exe" -Argument "-File $ScriptPath"
     $Trigger = New-ScheduledTaskTrigger -AtLogon
-    
+
     Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -User $env:USERNAME -RunLevel Highest -Description "Runs $ServiceName container service via wslc."
     Write-Log "Service $TaskName registered successfully! It will start on user logon.", "INFO"
-} catch { 
+} catch {
     Write-Log "Failed to register Scheduled Task. Run as Administrator.", "ERROR"
 }
 
