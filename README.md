@@ -14,21 +14,21 @@ The tools listed in the Self Hosted section will execute in your system's prefer
 
 ### Self Hosting
 
-- #### Windows: 
- 
+- #### Windows:
+
 Scripts belonging to the self hosted section are written in powershell and still expect powershell core (pwsh) to function. A powershell script will run on startup and leverage wlsc to provision and start your container. If there is a better way i'd like to hear it as wslc is in it's infancy at time of writing
 There is no optional gui at this point in time for windows as one doesn't exist at time of writing that isn't a pain in the ass to set up.
 
 
 - #### Linux:
- 
+
 Scripts belonging to the self hosted section are written in shellscript. They are tested on zsh but will execute using bash. Containers are defined as quadlets and will use podman to run. These containers are rootless and integrate specifically with systemd. as it is the most common init system these scripts will assume you have systemd.
 Pods is also available in this tool as an optional gui for managing container.
 
 
 - #### Macos:
 
-Scripts belonging to the self hosted section are written in shellscript. Containers are defined using a shellscript that launchd will automatically start at boot for you.
+Scripts belonging to the self hosted section are written in shellscript. Apple Containers are configured with per-service shell definitions and registered as user LaunchAgents, which start at login. See [the Apple Containers and launchd workflow](Scripts/MacOS/containers/README.md) for setup, update, and lifecycle commands.
 Davit is also provided as an optional gui if you need one
 
 
@@ -53,7 +53,7 @@ Linux testing does not take place on distros that I dont use daily. However a re
 - podman
 - pwsh
 - homebrew
-- flatpak 
+- flatpak
 
 Thank you to [Hayden Barnes](https://boxofcables.dev) for the guide on custom WSL kernels, allowing QEMU to be used in a container
 No modification is made to the WSL2 Kernel included that is not described in the guide included. My build scripts can be found in [this repo](https://github.com/Deminarcis/WSL2-Kernel-KVM), the build included in this repo will be whatever is newest from Microsoft's sources based on the update of the other repo.
