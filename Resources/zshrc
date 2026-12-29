@@ -49,11 +49,13 @@ zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
 # History configurations
 HISTFILE=~/.zsh_history
 HISTSIZE=1000
+SAVEHIST=1000
+setopt appendhistory
 setopt hist_expire_dups_first # delete duplicates first when HISTFILE size exceeds HISTSIZE
 setopt hist_ignore_dups       # ignore duplicated commands history list
 setopt hist_ignore_space      # ignore commands that start with space
 setopt hist_verify            # show command with history expansion to user before running it
-#setopt share_history         # share command history data
+setopt share_history         # share command history data
 
 # force zsh to show the complete history
 alias history="history 0"
@@ -95,8 +97,8 @@ configure_prompt() {
     export RPROMPT="%F{yellow}%~%F{white}"
 #Prompt V3 (halloween --ish) ### for some reason in monokai pro, blue is orange
     export PROMPT="
-%F{red}┌──[%F{magenta}%n%F{red}]-[%F{blue}@%m%F{red}]--%F{red}[%F{white}%T - %D{%d-%m-%y}%F{red}]
-%F{red}└─ %F{white}"
+%F{magenta}┌──[%F{red}%n%F{magenta}]-[%F{blue}@%m%F{magenta}]--%F{magenta}[%F{white}%T - %D{%d-%m-%y}%F{magenta}]
+%F{magenta}└─ %F{white}"
 
     PS2='%F{red}:%F{magenta}:%F{blue}: %F{white}> '
     unset prompt_symbol
@@ -304,16 +306,7 @@ if [ -f /etc/zsh_command_not_found ]; then
 fi
 
 # Aliases
-if [ -f /usr/bin/lsd ]; then
-    alias ls='lsd -alghZ --color=auto'
-elif [ -f /opt/homebrew/bin/lsd ] || [ -f /home/linuxbrew/.linuxbrew/bin/lsd ]; then
-    alias ls='lsd -algh --color=auto'
-else
-    alias ls='ls -alh --color=auto'
-fi
-if [ -f /usr/bin/dnf5 ]; then
-    alias dnf='dnf5'
-fi
+alias ls='ls -alh --color=auto'
 alias df-all='df -Th --total'
 alias external-ip='curl icanhazip.com'
 alias broken-symlink='find . -type l -! -exec test -e {} \; -print'
@@ -321,6 +314,10 @@ alias broken-symlink='find . -type l -! -exec test -e {} \; -print'
 if [[ $(uname) == "Linux"  ]]; then
     alias open='xdg-open'
 fi
+
+alias mv='mv -iv'
+alias cp='cp -iv'
+alias rm='rm -iv'
 
 # ENV Exports
 
@@ -346,6 +343,3 @@ configure_prompt
 
 #set zellij to open on login
 #eval "$(zellij setup --generate-auto-start zsh)"
-
-# Added by LM Studio CLI tool (lms)
-export PATH="$PATH:/home/jmaher/.lmstudio/bin"
